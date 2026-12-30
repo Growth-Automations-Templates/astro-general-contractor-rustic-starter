@@ -1,0 +1,489 @@
+{
+  "slug": "general-contractor-launch-pack",
+  "title": "General Contractor Launch Pack",
+  "description": "Built for local remodelers and custom builders to qualify project scope and investment range before driving out, nurture multi-week proposals calmly, and build portfolio proof and referrals on every build.",
+  "version": 1,
+  "changes": null,
+  "definition": {
+    "items": [
+      {
+        "key": "gc_project_qualification",
+        "kind": "form",
+        "name": "Remodel and build project inquiry",
+        "content": {
+          "fields": [
+            {
+              "name": "name",
+              "type": "text",
+              "label": "Your name",
+              "required": true
+            },
+            {
+              "name": "phone",
+              "type": "tel",
+              "label": "Phone number",
+              "required": true
+            },
+            {
+              "name": "email",
+              "type": "email",
+              "label": "Email address",
+              "required": true
+            },
+            {
+              "name": "city_or_zip",
+              "type": "text",
+              "label": "Project city or ZIP code",
+              "required": true
+            },
+            {
+              "name": "project_type",
+              "type": "select",
+              "label": "Type of project",
+              "options": [
+                "Kitchen remodel",
+                "Primary or guest bathroom remodel",
+                "Home addition or ADU",
+                "Whole-home or structural renovation",
+                "Deck, porch, or exterior remodel",
+                "Commercial tenant build-out"
+              ],
+              "required": true
+            },
+            {
+              "name": "budget_range",
+              "type": "select",
+              "label": "Approximate investment range",
+              "options": [
+                "Under $25,000",
+                "$25,000 to $60,000",
+                "$60,000 to $125,000",
+                "$125,000+",
+                "Not sure yet — looking for ballpark guidance"
+              ],
+              "required": true
+            },
+            {
+              "name": "target_timeline",
+              "type": "select",
+              "label": "Target start window",
+              "options": [
+                "Ready to start within 1 to 3 months",
+                "Planning for 3 to 6 months out",
+                "Early architectural or planning phase (6+ months)"
+              ],
+              "required": true
+            },
+            {
+              "name": "scope_notes",
+              "type": "textarea",
+              "label": "Brief overview of your project",
+              "required": true,
+              "placeholder": "Share what you want to change and whether you already have drawings."
+            }
+          ],
+          "submitText": "Request 15-min project fit call",
+          "description": "Qualifies scope, approximate investment range, and timeline before driving out.",
+          "successMessage": "Thanks. We received your project overview and will follow up within 1 to 2 business days to schedule a quick 15-minute fit call."
+        },
+        "widgetKey": "contact_quote"
+      },
+      {
+        "key": "gc_screening_callback",
+        "kind": "form",
+        "name": "Quick remodel fit and timeline check",
+        "content": {
+          "fields": [
+            {
+              "name": "name",
+              "type": "text",
+              "label": "Your name",
+              "required": true
+            },
+            {
+              "name": "phone",
+              "type": "tel",
+              "label": "Phone number",
+              "required": true
+            },
+            {
+              "name": "city_or_zip",
+              "type": "text",
+              "label": "Project city or ZIP code",
+              "required": true
+            },
+            {
+              "name": "project_focus",
+              "type": "select",
+              "label": "Main project",
+              "options": [
+                "Kitchen or bath remodel",
+                "Addition or structural build",
+                "Whole-home renovation"
+              ]
+            }
+          ],
+          "submitText": "Request fit call",
+          "description": "Short phone-screen form for homeowners starting remodel planning.",
+          "successMessage": "Got it. We will reach out shortly for a 15-minute scope and timeline call."
+        },
+        "widgetKey": "home_callback"
+      },
+      {
+        "key": "gc_phone_screen",
+        "kind": "booking_type",
+        "name": "15-minute remodel project fit call",
+        "content": {
+          "summary": "A straightforward phone call to align on project scope, rough investment range, permit timeline, and whether an on-site walkthrough is the right next step.",
+          "durationMinutes": 15
+        },
+        "widgetKey": "services_estimate"
+      },
+      {
+        "key": "gc_projects",
+        "kind": "pipeline",
+        "name": "Remodel and Build Projects",
+        "content": {
+          "stages": [
+            {
+              "key": "new",
+              "name": "New Inquiry",
+              "rottenDays": 2,
+              "probability": 10
+            },
+            {
+              "key": "phone_screen",
+              "name": "Phone Screened",
+              "rottenDays": 5,
+              "probability": 25
+            },
+            {
+              "key": "site_walk",
+              "name": "Site Walked",
+              "rottenDays": 7,
+              "probability": 45
+            },
+            {
+              "key": "proposal",
+              "name": "Proposal Sent",
+              "rottenDays": 14,
+              "probability": 65
+            },
+            {
+              "key": "signed",
+              "name": "Contract Signed",
+              "rottenDays": null,
+              "probability": 100
+            }
+          ],
+          "markers": {
+            "done": "signed",
+            "quoted": "proposal"
+          }
+        }
+      },
+      {
+        "key": "gc_proposal_nurture",
+        "kind": "follow_up",
+        "name": "Remodel proposal follow-up",
+        "content": {
+          "steps": [
+            {
+              "body": "<p>Hi {{firstName|there}},</p><p>Just making sure the scope breakdown and proposal we sent came through clearly. Happy to hop on a quick call to walk through allowances, timeline phases, or scope options.</p><p>Reply here or call {{businessPhone}} anytime.</p><p>{{businessName}}</p>",
+              "subject": "Checking in on your remodel proposal — {{businessName}}",
+              "waitDays": 3
+            },
+            {
+              "body": "<p>Hi {{firstName|there}},</p><p>Checking in gently as you review options for your remodel. If you want to adjust the scope or look at upcoming build windows, reply here or call {{businessPhone}}.</p><p>{{businessName}}</p>",
+              "subject": "Any questions on scope or start windows?",
+              "waitDays": 7
+            },
+            {
+              "body": "<p>Hi {{firstName|there}},</p><p>One last brief check-in from {{businessName}}. We know major projects take time — if your timing shifted or you went another direction, no worries at all. Keep {{businessPhone}} handy whenever you are ready.</p><p>{{businessName}}</p>",
+              "subject": "Wrapping up our check-in on your build",
+              "waitDays": 11
+            }
+          ],
+          "description": "Three calm check-ins across 3 weeks (Day 3, Day 10, Day 21), stopping on reply."
+        }
+      },
+      {
+        "key": "gc_proposal_starts_follow_up",
+        "kind": "stage_trigger",
+        "name": "Moving a project to Proposal Sent starts nurture follow-up",
+        "content": {
+          "stage": "proposal",
+          "action": "start_follow_up",
+          "followUp": "gc_proposal_nurture",
+          "pipeline": "gc_projects"
+        }
+      },
+      {
+        "key": "gc_handoff_referral",
+        "kind": "task_book",
+        "name": "Build portfolio, handoff review, and 30-day check",
+        "content": {
+          "steps": [
+            {
+              "key": "before_photos",
+              "who": "job_owner",
+              "why": "Before-and-after pairs are the strongest visual trust asset for remodelers.",
+              "title": "Take crisp before-photos prior to demolition with homeowner permission",
+              "dueDays": 3
+            },
+            {
+              "key": "handoff_photos_review",
+              "who": "job_owner",
+              "why": "Documents real craftsmanship and captures excitement at project handoff.",
+              "title": "At final walkthrough, capture finished photos and send Google review link",
+              "dueDays": 60
+            },
+            {
+              "key": "thirty_day_punch_check",
+              "who": "installer",
+              "why": "Delivers standout service that generates neighbor and realtor referrals.",
+              "title": "Post-move-in courtesy check confirming doors, trim, and fixtures settled cleanly",
+              "dueDays": 90
+            }
+          ],
+          "description": "Documents every project before and after, earns reviews, and drives referrals."
+        }
+      },
+      {
+        "key": "gc_signed_starts_checklist",
+        "kind": "stage_trigger",
+        "name": "Moving a project to Contract Signed starts build portfolio checklist",
+        "content": {
+          "stage": "signed",
+          "action": "start_checklist",
+          "pipeline": "gc_projects",
+          "checklist": "gc_handoff_referral"
+        }
+      },
+      {
+        "key": "weekly_posting_times",
+        "kind": "social_schedule",
+        "name": "Weekly posting times",
+        "content": {
+          "times": [
+            {
+              "day": 2,
+              "time": "08:30",
+              "networks": [
+                "facebook",
+                "linkedin"
+              ]
+            },
+            {
+              "day": 4,
+              "time": "12:00",
+              "networks": [
+                "instagram",
+                "facebook"
+              ]
+            },
+            {
+              "day": 6,
+              "time": "09:30",
+              "networks": [
+                "instagram",
+                "facebook"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "plays": [
+      {
+        "key": "enquiry",
+        "why": "Qualifies high-ticket remodels upfront and stops unpaid drives to mismatched jobs.",
+        "lane": "customer",
+        "when": {
+          "kind": "in_order"
+        },
+        "items": [
+          "gc_project_qualification",
+          "gc_screening_callback"
+        ],
+        "title": "Homeowner submits project scope, budget range, and timeline",
+        "onByDefault": true,
+        "buyerMayChange": true
+      },
+      {
+        "key": "job_opens",
+        "why": "Nothing sits buried in missed calls, texts, or a messy inbox.",
+        "lane": "automatic",
+        "when": {
+          "kind": "stage",
+          "stage": "new"
+        },
+        "items": [
+          "gc_projects"
+        ],
+        "title": "Every new request opens under New",
+        "onByDefault": true,
+        "buyerMayChange": true
+      },
+      {
+        "key": "book_slot",
+        "why": "Saves evenings by confirming budget and timeline fit before driving on site.",
+        "lane": "customer",
+        "when": {
+          "kind": "in_order"
+        },
+        "items": [
+          "gc_phone_screen"
+        ],
+        "title": "Homeowner books a 15-minute phone fit call first",
+        "onByDefault": false,
+        "buyerMayChange": true
+      },
+      {
+        "key": "mark_quoted",
+        "why": "Starts respectful multi-week check-ins while your crew stays on active builds.",
+        "lane": "owner",
+        "when": {
+          "kind": "stage",
+          "stage": "proposal"
+        },
+        "items": [
+          "gc_proposal_starts_follow_up"
+        ],
+        "title": "Send detailed proposal and move project to Proposal Sent",
+        "onByDefault": false,
+        "buyerMayChange": true
+      },
+      {
+        "key": "auto_follow_up",
+        "why": "Respects longer household remodel decisions and stops immediately on reply.",
+        "lane": "automatic",
+        "when": {
+          "kind": "stage",
+          "stage": "proposal"
+        },
+        "items": [
+          "gc_proposal_nurture"
+        ],
+        "title": "Three calm proposal check-ins run over 21 days",
+        "onByDefault": false,
+        "buyerMayChange": true
+      },
+      {
+        "key": "post_job_checklist",
+        "why": "Builds portfolio proof and word-of-mouth referrals on every project.",
+        "lane": "owner",
+        "when": {
+          "kind": "stage",
+          "stage": "signed"
+        },
+        "items": [
+          "gc_signed_starts_checklist",
+          "gc_handoff_referral"
+        ],
+        "title": "Capture before/after photos, handoff review, and 30-day punch check",
+        "onByDefault": true,
+        "buyerMayChange": true
+      },
+      {
+        "key": "weekly_social",
+        "why": "Attracts homeowners quietly researching local builders months ahead.",
+        "lane": "owner",
+        "when": {
+          "kind": "every",
+          "every": "week"
+        },
+        "items": [
+          "weekly_posting_times"
+        ],
+        "title": "Share project craftsmanship details and remodel planning tips weekly",
+        "onByDefault": true,
+        "buyerMayChange": true
+      }
+    ],
+    "questions": [
+      {
+        "key": "shop_name",
+        "help": "Shown as the sender on your follow-up emails.",
+        "label": "What is your contracting or remodeling company called?",
+        "target": {
+          "kind": "live",
+          "field": "businessName"
+        },
+        "required": true
+      },
+      {
+        "key": "shop_phone",
+        "help": "Printed in your emails so customers can call instead of replying.",
+        "label": "Best phone number for project inquiries",
+        "target": {
+          "kind": "live",
+          "field": "businessPhone"
+        },
+        "required": true
+      },
+      {
+        "key": "shop_street",
+        "help": "Emails to customers must show a postal address.",
+        "label": "Office or mailing address",
+        "target": {
+          "kind": "live",
+          "field": "businessAddress"
+        }
+      },
+      {
+        "key": "shop_city",
+        "label": "Primary city or build region",
+        "target": {
+          "kind": "live",
+          "field": "businessCity"
+        }
+      },
+      {
+        "key": "shop_hours",
+        "help": "For example: Mon to Fri, 7 to 5.",
+        "label": "Standard office and consultation hours",
+        "target": {
+          "kind": "live",
+          "field": "businessHours"
+        }
+      }
+    ],
+    "launchSteps": [
+      {
+        "key": "check_details",
+        "title": "Check your business name, phone, and mailing address",
+        "detail": "These appear on every customer follow-up email the pack sends."
+      },
+      {
+        "key": "sending_address",
+        "title": "Set up the email address your messages come from",
+        "detail": "Automatic follow-up emails stay paused until a sending address is verified.",
+        "doneWhen": {
+          "check": "sending_address"
+        }
+      },
+      {
+        "key": "try_quote_form",
+        "title": "Submit your own main request form once",
+        "detail": "Confirm the submission lands cleanly in Contacts and opens a new tracked job."
+      },
+      {
+        "key": "review_emails",
+        "title": "Read the follow-up emails and tune them to sound like you",
+        "detail": "Follow-ups arrive turned off so nothing goes out before you review them."
+      },
+      {
+        "key": "turn_on_follow_up",
+        "title": "Turn the automatic follow-up on",
+        "detail": "Once on, moving a job to the quoted stage starts the follow-up automatically.",
+        "doneWhen": {
+          "item": "gc_proposal_nurture",
+          "check": "item_on"
+        }
+      }
+    ],
+    "leadBecomesJob": true,
+    "definitionVersion": 2
+  }
+}
